@@ -1,0 +1,51 @@
+{% extends "main/base.html" %}
+
+{% block title %}Мой кабинет — Вместе{% endblock %}
+
+{% block content %}
+<section class="profile-heading">
+    <div>
+        <span class="eyebrow">ВАШ ЛИЧНЫЙ КАБИНЕТ</span>
+        <h2>Привет, {% if user.get_full_name %}{{ user.get_full_name }}{% else %}{{ user.username }}{% endif %}!</h2>
+        <p>Здесь собраны события, на которые вы записаны.</p>
+    </div>
+    <form method="post" action="{% url 'main:logout' %}">
+        {% csrf_token %}
+        <button class="button button-secondary" type="submit">Выйти</button>
+    </form>
+</section>
+
+<section class="events-section">
+    <div class="section-heading">
+        <div>
+            <span class="card-kicker">ВАШ КАЛЕНДАРЬ</span>
+            <h2>Предстоящие встречи</h2>
+        </div>
+        <span class="event-count">В расписании: {{ enrollments|length }}</span>
+    </div>
+
+    {% if enrollments %}
+        <div class="event-list">
+            {% for enrollment in enrollments %}
+                <article class="event-card">
+                    <div class="event-date">
+                        <span class="event-date-day">{{ enrollment.event.date|date:"d" }}</span>
+                        <span class="event-date-month">{{ enrollment.event.date|date:"m" }}</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>{{ enrollment.event.title }}</h3>
+                        <p>{{ enrollment.event.date|date:"d.m.Y" }}</p>
+                    </div>
+                    <span class="event-sparkle" aria-hidden="true">✦</span>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <span class="empty-icon" aria-hidden="true">✦</span>
+            <h3>Пока в календаре тихо</h3>
+            <p>Вы пока не записаны на мероприятия. Загляните позже — впереди много интересного!</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f6f1">
+    <title>{% block title %}Вместе — клуб впечатлений{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'main/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="{% if user.is_authenticated %}{% url 'main:profile' %}{% else %}{% url 'main:login' %}{% endif %}" aria-label="Вместе — на главную">
+                <span class="brand-mark" aria-hidden="true">в</span>
+                <span class="brand-name">вместе<span>.</span></span>
+            </a>
+            <nav class="site-nav" aria-label="Основная навигация">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'main:profile' %}">Мой кабинет</a>
+                {% else %}
+                    <a href="{% url 'main:login' %}">Войти</a>
+                    <a class="nav-cta" href="{% url 'main:register' %}">Присоединиться</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>вместе<span class="footer-dot">.</span></span>
+            <span>Люди, события и хорошие истории.</span>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{% extends "main/base.html" %}
+
+{% block title %}Вход — Вместе{% endblock %}
+
+{% block content %}
+<section class="auth-layout">
+    <div class="auth-intro">
+        <span class="eyebrow">ВАШИ ЛЮДИ. ВАШИ СОБЫТИЯ.</span>
+        <h2>Хорошие планы начинаются здесь.</h2>
+        <p>Войдите в кабинет, чтобы увидеть встречи, которые мы приготовили для вас.</p>
+        <div class="intro-note">
+            <span class="intro-note-icon" aria-hidden="true">✦</span>
+            <span>Находите интересное. Встречайтесь чаще.</span>
+        </div>
+    </div>
+
+    <div class="card auth-card">
+        <span class="card-kicker">РАДЫ ВАС ВИДЕТЬ</span>
+        <h2>Войти в кабинет</h2>
+        <p class="muted">Введите логин и пароль, чтобы продолжить.</p>
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="field">
+                <label for="{{ form.username.id_for_label }}">Логин</label>
+                {{ form.username }}
+                {% if form.username.errors %}<div class="field-error" role="alert">{{ form.username.errors }}</div>{% endif %}
+            </div>
+            <div class="field">
+                <label for="{{ form.password.id_for_label }}">Пароль</label>
+                {{ form.password }}
+                {% if form.password.errors %}<div class="field-error" role="alert">{{ form.password.errors }}</div>{% endif %}
+            </div>
+
+            <button class="button button-primary button-wide" type="submit">Войти</button>
+        </form>
+
+        <p class="auth-switch">Ещё нет аккаунта? <a href="{% url 'main:register' %}">Создать аккаунт</a></p>
+    </div>
+</section>
+{% endblock %}
