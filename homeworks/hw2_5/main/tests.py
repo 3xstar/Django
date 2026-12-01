@@ -1,5 +1,6 @@
 from django.test import TestCase
 from django.urls import reverse
+from django.contrib.auth.models import User
 
 from .models import Author, Book
 
@@ -83,3 +84,47 @@ class MiniLibraryTests(TestCase):
         self.author.delete()
 
         self.assertFalse(Book.objects.filter(pk=self.book.pk).exists())
+
+    def test_login_page_has_credentials_fields(self):
+        response = self.client.get(reverse('main:login'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Логин')
+        self.assertContains(response, 'Пароль')
+
+    def test_invalid_login_shows_error(self):
+        User.objects.create_user(username='reader', password='correct-password')
+
+        response = self.client.post(reverse('main:login'), {
+            'username': 'reader',
+            'password': 'wrong-password',
+        })
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.context['form'].errors)
+        self.assertNotIn('_auth_user_id', self.client.session)
+
+    def test_valid_login_redirects_to_profile(self):
+        User.objects.create_user(username='reader', password='correct-password')
+
+        response = self.client.post(reverse('main:login'), {
+            'username': 'reader',
+            'password': 'correct-password',
+        })
+
+        self.assertRedirects(response, reverse('main:profile'))
+        self.assertContains(self.client.get(reverse('main:profile')), 'Привет, reader!')
+
+    def test_guest_is_redirected_to_login_from_profile(self):
+        response = self.client.get(reverse('main:profile'))
+
+        self.assertRedirects(
+            response,
+            f"{reverse('main:login')}?next={reverse('main:profile')}",
+        )
+
+    def test_signup_page_renders_registration_form(self):
+        response = self.client.get(reverse('main:signup'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Создать аккаунт')

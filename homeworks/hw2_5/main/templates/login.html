@@ -1,0 +1,38 @@
+{% extends "main.html" %}
+
+{% block title %}Вход — LittleLibrary{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <a class="back-link" href="{% url 'main:index' %}"><span aria-hidden="true">←</span> К библиотеке</a>
+    <div class="form-heading">
+        <p class="eyebrow">LittleLibrary · архив Хемвика</p>
+        <h1>С возвращением</h1>
+        <p>Войдите, чтобы открыть двери своей библиотеки.</p>
+    </div>
+    <form class="book-form" method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div class="form-field{% if form.username.errors %} has-errors{% endif %}">
+            <label for="{{ form.username.id_for_label }}">Логин</label>
+            {{ form.username }}
+            {% for error in form.username.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+        </div>
+        <div class="form-field{% if form.password.errors %} has-errors{% endif %}">
+            <label for="{{ form.password.id_for_label }}">Пароль</label>
+            {{ form.password }}
+            {% for error in form.password.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+        </div>
+        <div class="form-actions">
+            <button class="button button-primary" type="submit">Войти <span aria-hidden="true">↗</span></button>
+            <a class="cancel-link" href="{% url 'main:index' %}">На главную</a>
+        </div>
+    </form>
+    <div class="signup-prompt">
+        <p>Впервые в библиотеке?</p>
+        <a class="button button-secondary" href="{% url 'main:signup' %}">Создать аккаунт <span aria-hidden="true">↗</span></a>
+    </div>
+</section>
+{% endblock %}
