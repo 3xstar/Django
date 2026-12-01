@@ -1,0 +1,32 @@
+{% extends "main.html" %}
+
+{% block title %}Регистрация — LittleLibrary{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <a class="back-link" href="{% url 'main:login' %}"><span aria-hidden="true">←</span> Ко входу</a>
+    <div class="form-heading">
+        <p class="eyebrow">LittleLibrary · архив Хемвика</p>
+        <h1>Новый читатель</h1>
+        <p>Создайте аккаунт и займитесь своей коллекцией.</p>
+    </div>
+    <form class="book-form" method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+        {% endif %}
+        {% for field in form %}
+            <div class="form-field{% if field.errors %} has-errors{% endif %}">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<p class="field-help">{{ field.help_text|safe }}</p>{% endif %}
+                {% for error in field.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+            </div>
+        {% endfor %}
+        <div class="form-actions">
+            <button class="button button-primary" type="submit">Создать аккаунт <span aria-hidden="true">↗</span></button>
+            <a class="cancel-link" href="{% url 'main:login' %}">Уже есть аккаунт</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
