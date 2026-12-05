@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в игровой клуб</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'main/style.css' %}">
+</head>
+<body class="arcade-page login-page">
+    <main class="arcade-shell">
+        <section class="arcade-panel">
+            <h2>Вход в личный кабинет</h2>
+
+            {% if error %}
+                <p class="form-error">{{ error }}</p>
+            {% endif %}
+
+            <form method="post" class="arcade-form">
+                {% csrf_token %}
+                <p class="form-field">
+                    <label for="id_username">Логин:</label>
+                    {{ form.username }}
+                </p>
+                <p class="form-field">
+                    <label for="id_password">Пароль:</label>
+                    {{ form.password }}
+                </p>
+                <button type="submit">Войти</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
